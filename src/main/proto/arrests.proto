@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package com.arrests;
+
+option java_multiple_files = true;
+option java_package = "com.arrests.grpc";
+option java_outer_classname = "ArrestsProto";
+
+service ArrestsDetectionService {
+  rpc Handle (InputEventWrapper) returns (OutputEvent);
+}
+
+message InputEventWrapper {
+  string transaction_uid = 1;
+  Payload payload = 2;
+
+  message Payload {
+    string account = 2;
+  }
+}
+
+message OutputEvent {
+  string transaction_uid = 1;
+  Payload payload = 2;
+
+  message Payload {
+    string account = 1;
+    bool arrestIsActive = 2;
+  }
+}

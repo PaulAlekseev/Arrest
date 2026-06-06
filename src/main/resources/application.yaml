@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: arrests
+  datasource:
+    url: jdbc:postgresql://postgresql-arrests.arrests.svc.cluster.local:5432/appdb
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+server:
+  shutdown: graceful
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+kafka:
+  bootstrap-server: kafka-service.kafka.svc.cluster.local:9092
+  output:
+    topic: arrests-out
+  input:
+    topic: arrests-in
+    group-id: arrests-in.1
+grpc:
+  server:
+    port: 9090
+    in-process-name: arrests-server
